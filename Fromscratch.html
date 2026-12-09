@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Springboard Diving</title>
+    <link rel="stylesheet" href="css/fromscratch.css" />
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+    <div class="banner" id="top">
+        <img class="banner-photo" src="assets/img/diving.jpg" alt="Me in mid-air during a springboard dive at a competition" />
+        <div class="banner-text">
+            <h1>Springboard Diving</h1>
+            <p>A sport I competed in, and still love to watch</p>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a href="#dives">The Dives</a>
+        <a href="#video">Video</a>
+        <a href="#data">Olympic Data</a>
+        <a href="index.html">Back to my resume</a>
+        <a href="webapp.html">Joke generator</a>
+    </div>
+
+    <div class="container">
+
+        <div class="section">
+            <h2>My Diving</h2>
+            <p>Springboard diving takes strength, flexibility and a lot of nerve. A diver leaves a flexible board
+            one or three meters above the water and has only a couple of seconds to complete the dive.
+            Judges then score every dive on its takeoff, form in the air and entry into the water.</p>
+        </div>
+
+        <div class="section" id="dives">
+            <h2>The Five Dive Categories</h2>
+            <p>Every competition dive belongs to one of five categories. These are the dives I competed:</p>
+            <ol>
+                <li>Forward
+                    <ul>
+                        <li>103B – Forward 1½ somersault, pike</li>
+                        <li>105B – Forward 2½ somersault, pike</li>
+                    </ul>
+                </li>
+                <li>Back
+                    <ul>
+                        <li>201B – Back dive, pike</li>
+                        <li>205C – Back 2½ somersault, tuck</li>
+                    </ul>
+                </li>
+                <li>Reverse
+                    <ul>
+                        <li>301B – Reverse dive, pike</li>
+                        <li>305C – Reverse 2½ somersault, tuck</li>
+                    </ul>
+                </li>
+                <li>Inward
+                    <ul>
+                        <li>401B – Inward dive, pike</li>
+                        <li>403B – Inward 1½ somersault, pike</li>
+                    </ul>
+                </li>
+                <li>Twisting
+                    <ul>
+                        <li>5132D – Forward 1½ somersault, 1 twist, free</li>
+                        <li>5134D – Forward 1½ somersault, 2 twists, free</li>
+                        <li>5233D – Back 1½ somersault, 1½ twists, free</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="section" id="video">
+            <h2>See It in Action</h2>
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/JcPxjbEMML4"
+                        title="Springboard diving video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="section" id="data">
+            <h2>Olympic Data</h2>
+            <p>This interactive Tableau dashboard shows Olympic medals over the years. Click and filter to explore it.</p>
+            <div class="viz-scroll">
+                <tableau-viz id="tableauViz"
+                         src="https://public.tableau.com/views/Olympicdashboard/OlympicDashboard"
+                         device="desktop" width="1000px" height="750px" toolbar="bottom" hide-tabs>
+                </tableau-viz>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="#top">Back to top</a> |
+            <a href="index.html">Back to my resume</a>
+        </div>
+
+    </div>
+</body>
+</html>

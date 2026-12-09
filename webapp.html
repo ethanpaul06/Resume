@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joke Generator</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #222;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    text-align: center;
+  }
+  h1 { margin: 0 0 8px; font-size: 1.8rem; }
+  p.sub { margin: 0 0 24px; color: #666; }
+  .genres { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    transition: transform .1s, box-shadow .1s, background .2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+  .genre-btn { background: #eef2ff; color: #3730a3; font-weight: 600; }
+  .genre-btn:hover { background: #dbe3ff; }
+  .hidden { display: none; }
+  #joke-box { margin-top: 8px; }
+  .tag {
+    display: inline-block;
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  #setup { font-size: 1.25rem; font-weight: 600; margin: 0 0 12px; }
+  #punchline { font-size: 1.15rem; color: #4338ca; margin: 0 0 24px; min-height: 1.5em; }
+  .rate { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; }
+  .like { background: #dcfce7; color: #166534; font-weight: 600; }
+  .dislike { background: #fee2e2; color: #991b1b; font-weight: 600; }
+  .secondary { background: #f3f4f6; color: #333; }
+  #feedback { min-height: 1.5em; font-weight: 600; margin-bottom: 16px; }
+  #score { margin-top: 24px; font-size: .9rem; color: #666; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>😂 Joke Generator</h1>
+
+  <!-- Step 1: pick a genre -->
+  <section id="pick">
+    <p class="sub">Pick a genre to get a joke:</p>
+    <div class="genres" id="genres"></div>
+  </section>
+
+  <!-- Step 2: show joke + rate -->
+  <section id="joke-box" class="hidden">
+    <span class="tag" id="tag"></span>
+    <p id="setup"></p>
+    <p id="punchline" class="hidden"></p>
+
+    <div class="genres" id="reveal-wrap" style="margin-bottom:24px;">
+      <button class="secondary" id="reveal">🤔 Reveal answer</button>
+    </div>
+
+    <div class="rate hidden" id="rate">
+      <button class="like" id="like">👍 Like</button>
+      <button class="dislike" id="dislike">👎 Dislike</button>
+    </div>
+
+    <p id="feedback"></p>
+
+    <div class="genres hidden" id="after">
+      <button class="secondary" id="another">Another {genre} joke</button>
+      <button class="secondary" id="change">Change genre</button>
+    </div>
+  </section>
+
+  <div id="score"></div>
+</div>
+
+<script>
+  const jokes = {
+    "Dad Jokes": [
+      ["I'm reading a book on anti-gravity.", "It's impossible to put down."],
+      ["Why don't eggs tell jokes?", "They'd crack each other up."],
+      ["I only know 25 letters of the alphabet.", "I don't know y."],
+      ["What do you call fake spaghetti?", "An impasta."],
+      ["Why did the scarecrow win an award?", "He was outstanding in his field."]
+    ],
+    "Puns": [
+      ["I used to be a banker,", "but I lost interest."],
+      ["Time flies like an arrow.", "Fruit flies like a banana."],
+      ["I'm on a seafood diet.", "I see food and I eat it."],
+      ["The shovel was a ground-breaking invention.", "Everyone was blown away."],
+      ["I wondered why the baseball kept getting bigger.", "Then it hit me."]
+    ],
+    "Animals": [
+      ["What do you call a bear with no teeth?", "A gummy bear."],
+      ["Why don't cats play poker in the jungle?", "Too many cheetahs."],
+      ["What do you call a sleeping bull?", "A bulldozer."],
+      ["Why do bees have sticky hair?", "Because they use honeycombs."],
+      ["What do you call a fish wearing a bowtie?", "Sofishticated."]
+    ],
+    "Tech": [
+      ["Why do programmers prefer dark mode?", "Because light attracts bugs."],
+      ["Why was the computer cold?", "It left its Windows open."],
+      ["How many programmers does it take to change a light bulb?", "None, that's a hardware problem."],
+      ["Why did the developer go broke?", "He used up all his cache."],
+      ["There are 10 types of people in the world.", "Those who understand binary and those who don't."]
+    ],
+    "Food": [
+      ["Why did the tomato turn red?", "It saw the salad dressing."],
+      ["What did the cheese say when it looked in the mirror?", "Halloumi!"],
+      ["Why did the cookie go to the doctor?", "It felt crummy."],
+      ["What do you call cheese that isn't yours?", "Nacho cheese."],
+      ["Why did the banana go to the doctor?", "It wasn't peeling well."]
+    ],
+    "Accounting": [
+      ["Why did the accountant break up with the calculator?", "He felt like she was always counting on him."],
+      ["Why do accountants make terrible comedians?", "Their jokes always have too many deductions."],
+      ["What's an accountant's favorite kind of music?", "Anything with a good balance."],
+      ["Why was the accountant always calm?", "Everything was already accounted for."],
+      ["How do you know an accountant is an extrovert?", "He looks at YOUR shoes while talking to you."]
+    ]
+  };
+
+  const stats = { likes: 0, dislikes: 0 };
+  let currentGenre = null;
+  const lastIndex = {}; // avoid immediate repeats per genre
+
+  const $ = id => document.getElementById(id);
+  const genresEl = $("genres");
+
+  // Build genre buttons
+  Object.keys(jokes).forEach(g => {
+    const b = document.createElement("button");
+    b.className = "genre-btn";
+    b.textContent = g;
+    b.addEventListener("click", () => showJoke(g));
+    genresEl.appendChild(b);
+  });
+
+  function showJoke(genre) {
+    currentGenre = genre;
+    const list = jokes[genre];
+    let i;
+    do { i = Math.floor(Math.random() * list.length); }
+    while (list.length > 1 && i === lastIndex[genre]);
+    lastIndex[genre] = i;
+
+    const [setup, punchline] = list[i];
+    $("tag").textContent = genre;
+    $("setup").textContent = setup;
+    $("punchline").textContent = punchline;
+    $("feedback").textContent = "";
+    $("another").textContent = "Another " + genre + " joke";
+
+    $("pick").classList.add("hidden");
+    $("joke-box").classList.remove("hidden");
+    $("punchline").classList.add("hidden");
+    $("reveal-wrap").classList.remove("hidden");
+    $("rate").classList.add("hidden");
+    $("after").classList.add("hidden");
+  }
+
+  $("reveal").addEventListener("click", () => {
+    $("punchline").classList.remove("hidden");
+    $("reveal-wrap").classList.add("hidden");
+    $("rate").classList.remove("hidden");
+  });
+
+  function rate(liked) {
+    liked ? stats.likes++ : stats.dislikes++;
+    $("feedback").textContent = liked
+      ? "Glad you liked it! 🎉"
+      : "Tough crowd... I'll do better. 😅";
+    $("rate").classList.add("hidden");
+    $("after").classList.remove("hidden");
+    $("score").textContent = "👍 " + stats.likes + "   👎 " + stats.dislikes;
+  }
+
+  $("like").addEventListener("click", () => rate(true));
+  $("dislike").addEventListener("click", () => rate(false));
+  $("another").addEventListener("click", () => showJoke(currentGenre));
+  $("change").addEventListener("click", () => {
+    $("joke-box").classList.add("hidden");
+    $("pick").classList.remove("hidden");
+  });
+</script>
+</body>
+</html>
